@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #111827;
+    background-color: #f6f7f6;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #f6f7f6;
+    transition: background-color 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body.christmas-active {
+    background-color: #f3f5f3;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================================
+   REALISTIC CHRISTMAS LIGHTING & ATMOSPHERIC ANIMATIONS (NO EMOJIS)
+   ========================================================================= */
+
+@keyframes bulb-glow-warm {
+  0%, 100% {
+    opacity: 0.96;
+    filter: brightness(1.12);
+  }
+  50% {
+    opacity: 0.58;
+    filter: brightness(0.84);
+  }
+}
+
+@keyframes bulb-glow-ruby {
+  0%, 100% {
+    opacity: 0.62;
+    filter: brightness(0.86);
+  }
+  50% {
+    opacity: 0.98;
+    filter: brightness(1.15);
+  }
+}
+
+@keyframes bulb-glow-pine {
+  0%, 35% {
+    opacity: 0.95;
+    filter: brightness(1.1);
+  }
+  70%, 100% {
+    opacity: 0.55;
+    filter: brightness(0.82);
+  }
+}
+
+@keyframes bulb-sway {
+  0% {
+    transform: rotate(-2.2deg);
+  }
+  100% {
+    transform: rotate(2.2deg);
+  }
+}
+
+.xmas-bulb-group {
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+
+.xmas-bulb-warm {
+  animation: bulb-glow-warm 3.4s ease-in-out infinite, bulb-sway 4.2s ease-in-out infinite alternate;
+}
+
+.xmas-bulb-ruby {
+  animation: bulb-glow-ruby 3.9s ease-in-out infinite, bulb-sway 4.8s ease-in-out infinite alternate;
+}
+
+.xmas-bulb-pine {
+  animation: bulb-glow-pine 4.3s ease-in-out infinite, bulb-sway 5.1s ease-in-out infinite alternate;
+}
+
+.xmas-bulb-champagne {
+  animation: bulb-glow-warm 2.9s ease-in-out infinite reverse, bulb-sway 3.9s ease-in-out infinite alternate;
+}
+
+/* Colorful illustrated Christmas sleigh gliding across the upper sky */
+@keyframes sleigh-glide {
+  0% {
+    transform: translate3d(-480px, 10px, 0) rotate(-1.8deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  28% {
+    transform: translate3d(26vw, -14px, 0) rotate(1.1deg);
+    opacity: 1;
+  }
+  58% {
+    transform: translate3d(64vw, 8px, 0) rotate(-1.2deg);
+    opacity: 1;
+  }
+  86% {
+    transform: translate3d(104vw, -12px, 0) rotate(0.9deg);
+    opacity: 0.96;
+  }
+  96%, 100% {
+    transform: translate3d(124vw, -18px, 0) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sleigh-float {
+  0% {
+    transform: translateY(-4px);
+  }
+  100% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes stardust-twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+.sleigh-track {
+  animation: sleigh-glide 24s linear infinite;
+  animation-delay: -1.5s;
+  will-change: transform, opacity;
+}
+
+.sleigh-bob {
+  animation: sleigh-float 2.2s ease-in-out infinite alternate;
+}
+
+.stardust-dot {
+  animation: stardust-twinkle 1.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Login bokeh ambient shimmer */
+@keyframes bokeh-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.38;
+  }
+  50% {
+    transform: translate3d(10px, -12px, 0) scale(1.08);
+    opacity: 0.62;
+  }
+}
+
+.winter-bokeh {
+  animation: bokeh-drift 9s ease-in-out infinite;
+}
+
+/* Subtle gold & evergreen architectural rule for Christmas header */
+.xmas-gold-rule {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 42, 34, 0.15) 0%,
+    rgba(180, 83, 9, 0.55) 25%,
+    rgba(153, 27, 27, 0.6) 50%,
+    rgba(180, 83, 9, 0.55) 75%,
+    rgba(15, 42, 34, 0.15) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb-warm,
+  .xmas-bulb-ruby,
+  .xmas-bulb-pine,
+  .xmas-bulb-champagne,
+  .sleigh-track,
+  .sleigh-bob,
+  .stardust-dot,
+  .winter-bokeh {
+    animation: none !important;
+  }
+  .sleigh-track {
+    display: none !important;
+  }
+}
+
+/* =========================================================================
+   A4 OFFICIAL PRINT & PDF STYLESHEET
+   ========================================================================= */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #report-modal-overlay,
+  #report-modal-card {
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  #printable-report-sheet,
+  #printable-report-sheet *,
+  #printable-chart-sheet,
+  #printable-chart-sheet * {
+    visibility: visible;
+  }
+
+  #printable-report-sheet,
+  #printable-chart-sheet {
+    position: static !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
